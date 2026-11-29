@@ -1,0 +1,7 @@
+.jornada, .lectura{font-family:system-ui,sans-serif;line-height:1.55;color:#17334b;background:#fffdf6;border-radius:16px;padding:clamp(16px,3vw,30px);margin:12px auto}
+.jornada h1,.lectura h1{font:700 clamp(27px,5vw,46px)/1.08 Georgia,serif;color:#102c42;margin:.3em 0}
+.jornada h2,.lectura h2{font-size:20px;color:#183d4b;margin:1em 0 .35em}
+.jornada p,.lectura p{margin:.5em 0}.jornada a,.lectura a{color:#065b5a;font-weight:700;text-underline-offset:3px}
+.jornada small,.lectura small{color:#465b63}.lectura{max-width:680px}.pagina{background:#10283d;padding:8px;margin:0}
+.jornada nav,.lectura nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+.lectura article+article,.lectura section+section{border-top:1px solid #d8ded8;margin-top:20px}.lectura li{margin:.55em 0}

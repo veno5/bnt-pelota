@@ -78,7 +78,7 @@ async function current(){
   $("ready").hidden=true;$("access").hidden=true;$("account").hidden=false;
   const m=data.member;
   $("account-details").textContent=m.name+" · "+m.phone+" · "+(m.status==="trial"?"Prueba gratuita hasta "+new Date(m.trial_until).toLocaleString("es-DO"):m.active?"Plan "+(m.plan==="season"?"temporada":"mensual")+" activo hasta "+m.paid_until:m.status==="suspended"?"Cuenta suspendida":"Prueba o plan vencido · Calendario y Posiciones disponibles gratis");
-  const link=document.createElement("a");link.href="/";link.textContent=m.active?"⚾ Abrir Juegos":"📅 Abrir Calendario y Posiciones";link.style.color="#ffe092";link.style.display="block";link.style.margin="12px 0";$("account-details").append(link);
+  const link=document.createElement("a");link.href=m.active?"/#juegos":"/#calendario";link.textContent=m.active?"⚾ Abrir Juegos":"📅 Abrir Calendario y Posiciones";link.style.color="#ffe092";link.style.display="block";link.style.margin="12px 0";$("account-details").append(link);
  }catch(_){}
 }
 let chosenPlan=new URLSearchParams(location.search).get("plan");
