@@ -183,58 +183,17 @@
 @media(max-width:450px){#juegos .pitcher-current{font-size:18px}}
 
 /* Aviso en la aplicación 24 horas antes del vencimiento. */
-.expiry-overlay[hidden]{display:none!important}
-.expiry-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,13,26,.86)}
-.expiry-panel{width:min(100%,420px);max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px 20px 20px;border:2px solid #e9b64d;border-radius:19px;background:linear-gradient(145deg,#143d61,#081f38);box-shadow:0 20px 80px #0009;text-align:center;color:#eff8ff}
-.expiry-panel .expiry-bell{font-size:37px;line-height:1.2}
-.expiry-panel h2{color:#ffe0a0;margin:10px 0;font-size:22px;line-height:1.25}
-.expiry-panel p{font-size:14px;line-height:1.55;color:#e2edf7;margin:10px 0}
-.expiry-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0 12px}
-.expiry-options a{display:flex;flex-direction:column;gap:5px;justify-content:center;padding:15px 8px;border-radius:12px;border:1px solid #f0cd77;background:#e8b84c;color:#1e2a37;text-decoration:none;font-size:12px;font-weight:750}
-.expiry-options a strong{font-size:25px;line-height:1.2}
-.expiry-panel .expiry-note{font-size:11px;color:#c6d8e6}
-.expiry-later{margin:7px auto 0;padding:10px 18px;border:1px solid #779ab6;border-radius:10px;background:#204866;color:#f3faff;font-weight:750;cursor:pointer}
-@media(max-width:340px){.expiry-panel{padding:18px 12px}.expiry-panel h2{font-size:19px}.expiry-options a strong{font-size:21px}}
-/* Suscripciones: mostrar planes sin modificar estilos de partidos, Calendario o Posiciones */
-.plans-wrap{margin:13px 0 16px;padding:14px;border:1px solid #5682a5;border-radius:15px;background:linear-gradient(125deg,#153f64,#0c2846)}.plans-compact{display:flex;justify-content:space-between;align-items:center;gap:13px;flex-wrap:wrap}.plans-compact-copy{flex:1;min-width:195px}.plans-compact p{font-size:13px;line-height:1.5;color:#e8f3ff;margin:6px 0 3px}.plans-compact p strong{color:#ffe3a1}.plans-compact small{font-size:11px;color:#d0e3f2;line-height:1.5}.plans-compact .plans-footer{margin:0;justify-content:flex-start}@media(max-width:540px){.plans-compact{align-items:flex-start}.plans-compact .plans-footer{width:100%}.plans-compact .plans-footer>a{flex:1}}
-.plans-wrap h2{font-size:17px;margin:0 0 11px;color:#ffe5a4;text-align:center}
-.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.plan-card{border:1px solid #345e84;border-radius:12px;background:#0b2846;padding:12px 6px;text-align:center;display:block;color:#e7f7ff;text-decoration:none}
-.plan-card strong{display:block;font-size:24px;color:#ffe3a1}.plan-card span{display:block;color:#c7e0f2;font-size:11px;margin-top:3px}
-.plans-footer{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#d2e4f2}
-.plans-footer a,.access-gate a,.install-cta{display:inline-flex;align-items:center;justify-content:center;background:#efba47;border:0;border-radius:10px;padding:9px 12px;font-weight:900;color:#1c2b39;text-decoration:none;cursor:pointer;font-size:12px}
-#install-help[hidden],#access-gate[hidden]{display:none}
+.install-cta{display:inline-flex;align-items:center;justify-content:center;background:#efba47;border:0;border-radius:10px;padding:9px 12px;font-weight:900;color:#1c2b39;text-decoration:none;cursor:pointer;font-size:12px}
 #install-help{font-size:12px;color:#cfe3ef;line-height:1.5;margin:10px 0 0}
-#juegos .demo-section[hidden]{display:none!important}
-.access-gate{border:1px solid #d6a951;background:linear-gradient(110deg,#1e4364,#152e49);border-radius:14px;text-align:center;padding:20px 15px;margin:12px 0}
-.access-gate h3{color:#ffe0a0;margin:5px 0 7px}.access-gate p{line-height:1.5;font-size:13px;color:#e3f1f7}
-#account-banner{font-size:12px;color:#c1e7cd;margin-top:8px;text-align:center}
-.access-gate button{background:#205578;border:1px solid #618ba8;color:#fff;padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer}
-@media(max-width:380px){.plan-card strong{font-size:20px}.plan-card span{font-size:10px}}
-</style><style>.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{min-width:0;white-space:normal;padding-inline:4px}#hoy .jornada{margin:0}#hoy .jornada h2{color:#17334b}</style><link rel="stylesheet" href="/jornadas/lectura.css"></head><body><div class="wrap"><div class="top"><div><div class="logo"><img class="app-brand-icon" src="/icon-192.png?v=bnt-2026-11-icono2" alt="Ícono BNT Pelota" width="48" height="48">BNT Pelota Dominicana</div><div class="sub">BNT Technology · LIDOM 2026–2027</div></div><span class="tag">DATOS DE LIDOM</span></div><nav class="tabs" aria-label="Secciones"><button class="on" data-tab="hoy">Hoy</button><button data-tab="juegos">Juegos en vivo</button><button data-tab="posiciones">🏆 Posiciones</button><button data-tab="calendario">📅 Calendario</button></nav><section class="panel on" id="hoy"><div class="jornada"><h1>Hoy en la pelota dominicana</h1><!--jornada--><small>Última jornada confirmada · 28 de noviembre de 2026</small><h2>Tres derrotas arriba dejan la punta compartida</h2><p>Licey y Estrellas entraron con 19–13 y ambos perdieron. El Escogido tenía la oportunidad de alcanzarlos, pero cayó ante las Águilas. Así, los dos líderes terminaron con 19–14 y los Leones con 18–15, a un juego. El resultado más apretado fue el de La Romana: los Toros remontaron un 0–2, empataron en el quinto y tomaron la ventaja definitiva en el séptimo.</p><ul><li>Águilas Cibaeñas 4 · Leones del Escogido 2</li><li>Tigres del Licey 1 · Gigantes del Cibao 6</li><li>Estrellas Orientales 2 · Toros del Este 3</li></ul><a href="/jornadas/2026-11-28/">Leer el análisis por partido</a><h2>En calendario · 29 de noviembre de 2026</h2><small>Hora de República Dominicana</small><ul><li>Toros del Este en Águilas Cibaeñas · 17:00</li><li>Gigantes del Cibao en Estrellas Orientales · 17:00</li><li>Tigres del Licey en Leones del Escogido · 17:00</li></ul><p><small>Consulta de MLB Stats API: 29 de noviembre de 2026, 10:58 (RD).</small></p><!--fin-jornada--><nav><a href="/jornadas/">Jornadas anteriores</a><a href="/guia-pelota.html">Guía de béisbol</a></nav></div></section><section class="panel" id="juegos"><section class="plans-wrap" aria-label="Acceso a BNT Pelota">
-<div class="plans-compact"><div class="plans-compact-copy"><h2>⚾ Juegos de LIDOM · Tu acceso</h2><p><strong>3 días gratis</strong> · US$3 al mes · US$8 por temporada</p><small>📅 Calendario y 🏆 Posiciones siempre gratis.</small></div>
-<div class="plans-footer"><a href="/registro.html">Registrarme o ver planes</a><button id="install-btn" class="install-cta" type="button">📲 Instalar</button></div></div>
-<div id="account-banner" aria-live="polite">Consultando acceso…</div>
+</style><style>.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{min-width:0;white-space:normal;padding-inline:4px}#hoy .jornada{margin:0}#hoy .jornada h2{color:#17334b}</style><link rel="stylesheet" href="/jornadas/lectura.css"></head><body><div class="wrap"><div class="top"><div><div class="logo"><img class="app-brand-icon" src="/icon-192.png?v=bnt-2026-11-icono2" alt="Ícono BNT Pelota" width="48" height="48">BNT Pelota Dominicana</div><div class="sub">BNT Technology · LIDOM 2026–2027</div></div><span class="tag">DATOS DE LIDOM</span></div><nav class="tabs" aria-label="Secciones"><button class="on" data-tab="hoy">Hoy</button><button data-tab="juegos">Juegos en vivo</button><button data-tab="posiciones">🏆 Posiciones</button><button data-tab="calendario">📅 Calendario</button></nav><section class="panel on" id="hoy"><div class="jornada"><h1>Hoy en la pelota dominicana</h1><!--jornada--><small>Última jornada confirmada · 28 de noviembre de 2026</small><h2>Tres derrotas arriba dejan la punta compartida</h2><p>Licey y Estrellas entraron con 19–13 y ambos perdieron. El Escogido tenía la oportunidad de alcanzarlos, pero cayó ante las Águilas. Así, los dos líderes terminaron con 19–14 y los Leones con 18–15, a un juego. El resultado más apretado fue el de La Romana: los Toros remontaron un 0–2, empataron en el quinto y tomaron la ventaja definitiva en el séptimo.</p><ul><li>Águilas Cibaeñas 4 · Leones del Escogido 2</li><li>Tigres del Licey 1 · Gigantes del Cibao 6</li><li>Estrellas Orientales 2 · Toros del Este 3</li></ul><a href="/jornadas/2026-11-28/">Leer el análisis por partido</a><h2>En calendario · 29 de noviembre de 2026</h2><small>Hora de República Dominicana</small><ul><li>Toros del Este en Águilas Cibaeñas · 17:00</li><li>Gigantes del Cibao en Estrellas Orientales · 17:00</li><li>Tigres del Licey en Leones del Escogido · 17:00</li></ul><p><small>Consulta de MLB Stats API: 29 de noviembre de 2026, 10:58 (RD).</small></p><!--fin-jornada--><nav><a href="/jornadas/">Jornadas anteriores</a><a href="/guia-pelota.html">Guía de béisbol</a></nav></div></section><section class="panel" id="juegos"><button id="install-btn" class="install-cta" type="button">Instalar aplicación</button>
+
 <div id="install-help" hidden>En iPhone: abre este enlace en Safari, pulsa Compartir y luego «Agregar a inicio». En Android: abre Chrome, menú ⋮ y «Instalar aplicación» o «Agregar a pantalla de inicio». Si ya tenías un acceso sin ícono, elimínalo y vuelve a instalarlo.</div>
-</section><h2>Partidos y terreno de juego</h2>
-<div id="access-gate" class="access-gate" hidden><h3>🔒 Juegos disponibles con prueba o suscripción</h3><p id="gate-message">Regístrate para disfrutar 3 días gratis. Al terminar la prueba, Calendario y Posiciones siguen gratis.</p><p><a href="/registro.html">Entrar o activar prueba</a></p><button type="button" id="access-retry">Ya inicié sesión · comprobar acceso</button></div><div class="update-row"><p id="live-status" class="live-status" role="status" hidden>Preparando consulta a MLB Stats API…</p><button class="outline-button" id="force-refresh" type="button">↻ Actualizar</button></div><section class="demo-section" aria-label="Partidos y terreno"><div id="next-games" hidden></div><div id="game-detail" hidden></div><div id="demo-games" hidden></div></section></section><section class="panel" id="posiciones" hidden><h2>Tabla de posiciones</h2><p id="standings-note" class="muted">Consultando posiciones de LIDOM…</p><div class="card"><table><thead><tr><th>Equipo</th><th>J</th><th>G</th><th>P</th><th>PCT</th></tr></thead><tbody id="standings"></tbody></table></div><p class="tiny">J = jugados · G = ganados · P = perdidos. Tabla recibida de MLB Stats API. Si falla la conexión, se conserva la última consulta y se indica su hora.</p></section><section class="panel" id="calendario" hidden><h2>Próximos partidos</h2><p id="calendar-note" class="muted">Consultando próximos juegos…</p><div id="calendar"></div><p class="tiny">Horarios de República Dominicana. El calendario puede cambiar por aplazamientos, suspensiones o decisiones de LIDOM.</p></section><section class="card" aria-label="Información útil sobre la pelota dominicana" style="margin-top:24px;line-height:1.65">
+<h2>Juegos en vivo · Acceso gratuito</h2>
+<div class="update-row"><p id="live-status" class="live-status" role="status">Preparando consulta a MLB Stats API…</p><button class="outline-button" id="force-refresh" type="button">↻ Actualizar</button></div><section class="demo-section" aria-label="Partidos y terreno"><div id="next-games" hidden></div><div id="game-detail" hidden></div><div id="demo-games" hidden></div></section></section><section class="panel" id="posiciones" hidden><h2>Tabla de posiciones</h2><p id="standings-note" class="muted">Consultando posiciones de LIDOM…</p><div class="card"><table><thead><tr><th>Equipo</th><th>J</th><th>G</th><th>P</th><th>PCT</th></tr></thead><tbody id="standings"></tbody></table></div><p class="tiny">J = jugados · G = ganados · P = perdidos. Tabla recibida de MLB Stats API. Si falla la conexión, se conserva la última consulta y se indica su hora.</p></section><section class="panel" id="calendario" hidden><h2>Próximos partidos</h2><p id="calendar-note" class="muted">Consultando próximos juegos…</p><div id="calendar"></div><p class="tiny">Horarios de República Dominicana. El calendario puede cambiar por aplazamientos, suspensiones o decisiones de LIDOM.</p></section><section class="card" aria-label="Información útil sobre la pelota dominicana" style="margin-top:24px;line-height:1.65">
 <h2 style="margin:0 0 8px;color:#ffe09c;font-size:18px">📖 Aprende a seguir la pelota dominicana</h2>
 <p style="margin:4px 0 8px;color:#e1eefa;font-size:13px">¿Qué significa PCT? ¿Cuándo un juego está finalizado? Consulta nuestra guía gratuita para entender posiciones, entradas, carreras y el calendario. El contenido es educativo, independiente y no requiere registro.</p>
 <a href="/guia-pelota.html" style="color:#ffe1a5;font-size:13px;font-weight:800">Leer guía de béisbol y estadísticas →</a>
-</section><div class="links" aria-label="Información del sitio"><a href="/sobre-nosotros.html">Quiénes somos y contacto</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos y condiciones</a></div><div class="links"><a href="https://www.mlb.com/es/live-stream-games/lidom/2026-schedule" target="_blank" rel="noopener">Calendario MLB ↗</a><a href="https://pelotainvernal.medios.com.do/posiciones/" target="_blank" rel="noopener">Fuente de posiciones ↗</a><a href="https://lidom.com/estadisticas" target="_blank" rel="noopener">LIDOM ↗</a></div><div class="footer">Proyecto independiente · Calendario y Posiciones gratis · Juegos con registro y acceso activo · No es una aplicación oficial de LIDOM. Uso de MLB Stats API sujeto a sus condiciones.</div></div><div id="expiry-notice" class="expiry-overlay" hidden>
- <section class="expiry-panel" role="dialog" aria-modal="true" aria-labelledby="expiry-title" aria-describedby="expiry-description">
-  <div class="expiry-bell" aria-hidden="true">🔔</div>
-  <h2 id="expiry-title">¡Tu acceso está por vencer!</h2>
-  <p id="expiry-description">Te quedan menos de 24 horas de acceso a BNT Pelota Dominicana. Elige un plan para continuar disfrutando de Juegos.</p>
-  <div class="expiry-options">
-   <a href="/registro.html?plan=monthly"><strong>US$3</strong><span>Elegir plan mensual</span></a>
-   <a href="/registro.html?plan=season"><strong>US$8</strong><span>Elegir pago único por temporada</span></a>
-  </div>
-  <p class="expiry-note">Los pagos se confirman manualmente. Seleccionar un plan no realiza un cargo automático.</p>
-  <button id="expiry-close" class="expiry-later" type="button">Ahora no · Seguir en la app</button>
- </section>
-</div>
-<script>
+</section><div class="links" aria-label="Información del sitio"><a href="/sobre-nosotros.html">Quiénes somos y contacto</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html">Términos y condiciones</a></div><div class="links"><a href="https://www.mlb.com/es/live-stream-games/lidom/2026-schedule" target="_blank" rel="noopener">Calendario MLB ↗</a><a href="https://pelotainvernal.medios.com.do/posiciones/" target="_blank" rel="noopener">Fuente de posiciones ↗</a><a href="https://lidom.com/estadisticas" target="_blank" rel="noopener">LIDOM ↗</a></div><div class="footer">Proyecto independiente · Juegos, posiciones y calendario gratuitos · No es una aplicación oficial de LIDOM. Uso de MLB Stats API sujeto a sus condiciones.</div></div><script>
 'use strict';
 const rows=[['Leones del Escogido',14,10,4],['Tigres del Licey',14,9,5],['Gigantes del Cibao',14,7,7],['Estrellas Orientales',13,6,7],['Toros del Este',14,5,9],['Águilas Cibaeñas',13,4,9]];
 const referenceGames=[['Vie 6 nov.','Escogido','Gigantes','7:00 p. m.','Estadio Julián Javier'],['Vie 6 nov.','Toros','Licey','7:30 p. m.','Estadio Quisqueya Juan Marichal'],['Vie 6 nov.','Águilas','Estrellas','7:30 p. m.','Estadio Tetelo Vargas'],['Sáb 7 nov.','Gigantes','Licey','5:00 p. m.','Estadio Quisqueya Juan Marichal'],['Sáb 7 nov.','Toros','Águilas','6:00 p. m.','Estadio Cibao'],['Sáb 7 nov.','Escogido','Estrellas','7:30 p. m.','Estadio Tetelo Vargas'],['Dom 8 nov.','Licey','Escogido','5:00 p. m.','Estadio Quisqueya Juan Marichal'],['Dom 8 nov.','Águilas','Gigantes','5:00 p. m.','Estadio Julián Javier'],['Dom 8 nov.','Estrellas','Toros','5:00 p. m.','Estadio Francisco Micheli']];
@@ -311,7 +270,7 @@ function shownStatus(g){
 function isLidom(g){const away=teamName(g.teams?.away?.team?.name),home=teamName(g.teams?.home?.team?.name);return !!(away&&home&&away!==home)}
 function uniqGames(games){const found=new Set();return games.filter(g=>{if(!g.gamePk||found.has(g.gamePk))return false;found.add(g.gamePk);return true}).sort((a,b)=>a.gameDate.localeCompare(b.gameDate))}
 async function getJSON(url){const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),12000);try{const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'});if(!r.ok)throw Error('Respuesta '+r.status);return await r.json()}finally{clearTimeout(timeout)}}
-async function schedule(from,to,privateGames=false){const q=new URLSearchParams({sportId:'17',leagueId:'131',startDate:from,endDate:to,hydrate:'linescore,probablePitcher'});const data=await getJSON(privateGames?'/api/games?from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to):api+'/schedule?'+q);return uniqGames((data.dates||[]).flatMap(x=>x.games||[]).filter(isLidom))}
+async function schedule(from,to,useGameFeed=false){const q=new URLSearchParams({sportId:'17',leagueId:'131',startDate:from,endDate:to,hydrate:'linescore,probablePitcher'});const data=await getJSON(useGameFeed?'/api/games?from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to):api+'/schedule?'+q);return uniqGames((data.dates||[]).flatMap(x=>x.games||[]).filter(isLidom))}
 /* Los nombres públicos se muestran correctamente sin cambiar las claves de la API. */
 const fullTeamNames={
  'águilas':'Águilas Cibaeñas',
@@ -352,7 +311,6 @@ function unavailable(section){return lastUpdate[section]?'Sin conexión con la f
 
 let previousGamesExpanded=false;
 function renderGames(){
- if(!accessAllowed){$('#next-games').innerHTML='';$('#next-games').hidden=true;$('#game-detail').hidden=true;return;}
  const container=$('#next-games'),detail=$('#game-detail');
  // Mantener el mismo panel de detalle entre actualizaciones del marcador.
  if(detail&&container.contains(detail))container.parentElement.append(detail);
@@ -448,7 +406,6 @@ function detailRender(g,feed){
  $('#close-detail').onclick=()=>{root.hidden=true;selected=null;renderGames();};
 }
 async function selectGame(pk,refresh=false){
- if(!accessAllowed)return;
  const g=games.find(x=>x.gamePk===pk);
  if(!g)return;
  if(selected===pk&&!refresh&&!$('#game-detail').hidden){
@@ -513,7 +470,6 @@ function renderReferenceStandings(){ $('#standings').innerHTML=rows.map((r,i)=>`
 function renderStandings(list){const out=Object.fromEntries(teamNames.map(t=>[t,{name:t,w:0,l:0}]));for(const g of list){if(!isFinal(g))continue;const a=teamName(g.teams.away.team.name),h=teamName(g.teams.home.team.name),as=g.teams.away.score,hs=g.teams.home.score;if(as==null||hs==null||as===hs||!out[a]||!out[h])continue;(as>hs?out[a]:out[h]).w++;(as>hs?out[h]:out[a]).l++}const scores=Object.values(out).sort((x,y)=>y.w/(y.w+y.l||1)-x.w/(x.w+x.l||1)||y.w-x.w);if(!scores.some(x=>x.w+x.l))return false;$('#standings').innerHTML=scores.map((r,i)=>{const j=r.w+r.l;return `<tr><td>${i+1}. ${escapeHTML(r.name)}</td><td>${j}</td><td>${r.w}</td><td>${r.l}</td><td>${(r.w/j).toFixed(3)}</td></tr>`}).join('');return true}
 async function updateLive(){
  if(busy.juegos)return;
- if(!accessAllowed){games=[];selected=null;$('#game-detail').hidden=true;$('#next-games').hidden=true;return}
  busy.juegos=true;
  const status=$('#live-status');
  try{
@@ -554,62 +510,6 @@ document.querySelectorAll('[data-tab]').forEach(btn=>{
  btn.type='button';
  btn.addEventListener('click',()=>{activateTab(btn.dataset.tab);location.hash=btn.dataset.tab;});
 });
-let noticeShownThisVisit=false;
-let focusBeforeExpiry=null;
-function notifyExpiry(data){
- if(noticeShownThisVisit||data.role!=="member"||!data.allowed||!data.member?.active)return;
- const m=data.member;
- let endMs=NaN;
- if(m.status==="trial"&&m.trial_until){
-  endMs=Date.parse(m.trial_until);
- }else if(m.status==="active"&&/^\d{4}-\d{2}-\d{2}$/.test(m.paid_until||"")){
-  // paid_until incluye el último día completo en RD (UTC-4).
-  endMs=Date.parse(m.paid_until+"T00:00:00-04:00")+86400000;
- }
- const remaining=endMs-Date.now();
- if(!Number.isFinite(remaining)||remaining<=0||remaining>86400000)return;
- const desc=document.getElementById("expiry-description");
- const label=m.status==="trial"?"Tu prueba gratuita de 3 días":m.plan==="season"?"Tu plan de temporada":"Tu plan mensual";
- desc.textContent=label+" vence en menos de 24 horas. Elige cómo continuar con Juegos de BNT Pelota Dominicana.";
- noticeShownThisVisit=true;
- focusBeforeExpiry=document.activeElement;
- const notice=document.getElementById("expiry-notice");
- notice.hidden=false;
- document.getElementById("expiry-close").focus();
-}
-function closeExpiryNotice(){
- document.getElementById("expiry-notice").hidden=true;
- if(focusBeforeExpiry&&typeof focusBeforeExpiry.focus==="function")focusBeforeExpiry.focus();
-}
-document.getElementById("expiry-close").addEventListener("click",closeExpiryNotice);
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&!document.getElementById("expiry-notice").hidden)closeExpiryNotice();
-});
-let accessAllowed=false,accessRole="anonymous";
-function applyAccess(data){
- accessRole=data.role||"anonymous";
- accessAllowed=!!data.allowed;
- const gate=$('#access-gate'),status=$('#account-banner'),demo=$('#juegos .demo-section');
- gate.hidden=accessAllowed;demo.hidden=!accessAllowed;$('#live-status').hidden=!accessAllowed;$('#force-refresh').hidden=!accessAllowed;
- if(accessAllowed){
-  const m=data.member;
-  status.textContent=accessRole==="admin"?"Administrador · acceso a Juegos":m?"Acceso: "+(m.status==="trial"?"prueba gratis":m.plan==="season"?"temporada":"mensual")+(m.access_until?" · vence "+m.access_until.slice(0,10):""):"Juegos habilitados";
- }else{
-  const m=data.member;status.textContent=m?"Acceso a Juegos vencido o suspendido":"Sin sesión · Calendario y Posiciones gratis";
-  $('#gate-message').textContent=m?"Tu prueba o suscripción no está activa. Regresa al registro para renovar el acceso.":"Para ver partidos, terreno y jugadas, regístrate o entra con tu PIN. Los planes se detallan al registrarte.";
-  games=[];selected=null;renderGames();
- }
-}
-async function refreshAccess(){
- try{
-  const response=await fetch('/api/access',{credentials:'same-origin',cache:'no-store'});
-  if(!response.ok)throw Error("Sin conexión");
-  const accessData=await response.json();
-  applyAccess(accessData);
-  notifyExpiry(accessData);
-  if(accessAllowed){await updateLive();trackVisit()}
- }catch(e){applyAccess({allowed:false,role:"anonymous"});$('#account-banner').textContent="Acceso no verificado; Calendario y Posiciones están disponibles";}
-}
 function visitorId(){
  try{
   let id=localStorage.getItem('bnt-pelota-visit-id');
@@ -617,11 +517,11 @@ function visitorId(){
   return id
  }catch(_){return Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('')}
 }
-let lastVisitSent=0,lastVisitRole="";
+let lastVisitSent=0;
 async function trackVisit(){
  const now=Date.now();
- if(now-lastVisitSent<15*60*1000&&lastVisitRole===accessRole)return;
- lastVisitSent=now;lastVisitRole=accessRole;
+ if(now-lastVisitSent<15*60*1000)return;
+ lastVisitSent=now;
  try{await fetch('/api/visit',{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({visitor:visitorId()}),keepalive:true})}catch(_){lastVisitSent=0}
 }
 let beforeInstallEvent=null;
@@ -630,16 +530,15 @@ $('#install-btn').addEventListener('click',async()=>{
  if(beforeInstallEvent){const p=beforeInstallEvent;beforeInstallEvent=null;await p.prompt();return;}
  $('#install-help').hidden=!$('#install-help').hidden;
 });
-$('#access-retry').addEventListener('click',()=>refreshAccess());
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
 function openSection(){const tab=location.hash.slice(1);activateTab(['juegos','posiciones','calendario'].includes(tab)?tab:'hoy');}
 window.addEventListener('hashchange',openSection);
 openSection();
 $('#force-refresh').addEventListener('click',()=>{updateLive();updateStandings();updateCalendar()});
 // Solo se muestran marcadores reales informados por la fuente externa.
-renderGames();$('#standings').innerHTML='<tr><td colspan="5">Consultando posiciones…</td></tr>';trackVisit();refreshAccess();updateStandings();updateCalendar();
-setInterval(()=>{if(document.visibilityState==='visible')refreshAccess()},30000);
+renderGames();$('#standings').innerHTML='<tr><td colspan="5">Consultando posiciones…</td></tr>';trackVisit();updateLive();updateStandings();updateCalendar();
+setInterval(()=>{if(document.visibilityState==='visible'){updateLive();trackVisit()}},30000);
 setInterval(()=>{if(document.visibilityState==='visible')updateStandings()},60000);
 setInterval(()=>{if(document.visibilityState==='visible')updateCalendar()},300000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refreshAccess();updateStandings();updateCalendar();}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){updateLive();updateStandings();updateCalendar();}});
 </script></body></html>

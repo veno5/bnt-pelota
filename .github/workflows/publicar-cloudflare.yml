@@ -85,10 +85,10 @@ jobs:
           curl -fsSI --max-time 15 https://bnt-pelota.pages.dev/icon-512.png | grep -qi "content-type: image/png"
           echo "PNG de iPhone (180):"
           curl -fsSI --max-time 15 https://bnt-pelota.pages.dev/apple-touch-icon.png | grep -qi "content-type: image/png"
-          echo "Acceso anónimo sin permisos para Juegos:"
-          curl -fsS --max-time 15 https://bnt-pelota.pages.dev/api/access | grep -q '"allowed":false'
-          echo "Planes:"
-          curl -fsS --max-time 15 https://bnt-pelota.pages.dev/api/status | grep -q '"monthly_usd":3'
+          echo "Juegos gratuitos sin registro:"
+          curl -fsS --max-time 15 https://bnt-pelota.pages.dev/api/access | grep -q '"allowed":true'
+          echo "Modo gratuito:"
+          curl -fsS --max-time 15 https://bnt-pelota.pages.dev/api/status | grep -q '"mode":"gratis"'
           echo "ICONOS, ACCESO Y PLANES VERIFICADOS"
       - name: Guardar iconos originales para próximas actualizaciones
         shell: bash

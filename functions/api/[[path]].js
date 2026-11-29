@@ -11,7 +11,6 @@ function cleanPhone(value){
  if(v.length===11&&v.startsWith("1"))v=v.slice(1);
  return v.length===10&&/^(809|829|849)/.test(v)?v:null;
 }
-function safeText(value,max=80){return typeof value==="string"?value.trim().slice(0,max+1):"";}
 function hex(bytes){return Array.from(bytes).map(x=>x.toString(16).padStart(2,"0")).join("");}
 async function sha(value){return hex(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value))));}
 async function hashedPin(pin,salt){
@@ -19,13 +18,6 @@ async function hashedPin(pin,salt){
  return hex(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",iterations:100000,salt:new TextEncoder().encode(salt)},k,256)));
 }
 function secureEqual(a,b){if(a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);return diff===0;}
-function addMonths(date,months){
- const d=new Date(date+"T12:00:00Z"),day=d.getUTCDate();
- d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+months);
- const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
- d.setUTCDate(Math.min(day,last));
- return d.toISOString().slice(0,10);
-}
 async function initialize(db){
  if(!initPromise){
   initPromise=(async()=>{
@@ -104,7 +96,6 @@ function memberView(m){
   plan:paid?(m.plan==="season"?"season":"monthly"):trial?"trial":m.plan,access_until:paid?m.paid_until:trial?m.trial_until:null,
   active:!!(paid||trial),created_at:m.created_at};
 }
-const SEASON_END="2027-03-31"; // Vencimiento técnico de la temporada 2026-27, ajustable a la final real.
 async function sportsJSON(path){
  const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),11000);
  try{
@@ -139,28 +130,27 @@ export async function onRequest(context){
    return json({ok:false,stage,code:"SERVICE_CHECK_FAILED"},503);
   }
  }
- if(route==="status"&&request.method==="GET")return json({ok:true,configured:!!env.DB&&typeof env.BNT_ADMIN_PASSWORD==="string"&&env.BNT_ADMIN_PASSWORD.length>=12,plans:{trial_days:3,monthly_usd:3,season_usd:8},mode:"transferencia_manual"});
- if(!env.DB||typeof env.BNT_ADMIN_PASSWORD!=="string"||env.BNT_ADMIN_PASSWORD.length<12)return reject("Suscripciones aun en configuracion",503);
+ if(route==="status"&&request.method==="GET")return json({ok:true,configured:!!env.DB&&typeof env.BNT_ADMIN_PASSWORD==="string"&&env.BNT_ADMIN_PASSWORD.length>=12,mode:"gratis"});
+ if(route==="register"&&request.method==="POST")return reject("BNT Pelota es gratis y no requiere registro",410);
+ if(route==="access"&&request.method==="GET")return json({ok:true,allowed:true,mode:"gratis"});
+ try{
+  if(request.method==="GET"&&(route==="games"||route.startsWith("game/"))){
+   if(route==="games"){
+    const query=new URL(request.url).searchParams,from=query.get("from"),to=query.get("to"),datePattern=new RegExp("^\\d{4}-\\d{2}-\\d{2}$");
+    if(!datePattern.test(from||"")||!datePattern.test(to||""))return reject("Fecha invalida");
+    const difference=(Date.parse(to+"T12:00:00Z")-Date.parse(from+"T12:00:00Z"))/86400000;
+    if(!Number.isInteger(difference)||difference<0||difference>2)return reject("Rango no permitido");
+    return await sportsJSON("/api/v1/schedule?sportId=17&leagueId=131&startDate="+from+"&endDate="+to+"&hydrate=linescore,probablePitcher");
+   }
+   const pk=route.slice(5);
+   if(!new RegExp("^\\d{5,12}$").test(pk))return reject("Juego invalido");
+   return await sportsJSON("/api/v1.1/game/"+pk+"/feed/live");
+  }
+ }catch{return reject("Datos deportivos temporalmente no disponibles",502)}
+ if(!env.DB||typeof env.BNT_ADMIN_PASSWORD!=="string"||env.BNT_ADMIN_PASSWORD.length<12)return reject("Administración en configuración",503);
  try{
   await initialize(env.DB);
   const db=env.DB;
-  if(route==="register"&&request.method==="POST"){
-   const data=await readBody(request),name=safeText(data.name),phone=cleanPhone(data.phone),pin=String(data.pin||"");
-   if(name.length<3||name.length>80||!phone||!/^\d{6,8}$/.test(pin))return reject("Nombre, telefono dominicano y PIN de 6 a 8 digitos requeridos");
-   const originKey=await sha(request.headers.get("cf-connecting-ip")||"sin-ip");
-   if(!await limit(db,"signup:"+originKey,8,3600))return reject("Demasiados intentos. Prueba mas tarde",429);
-   const salt=crypto.randomUUID();
-   try{
-    await db.prepare("INSERT INTO bnt_members(id,name,phone,pin_salt,pin_hash,status,paid_until,created_at,updated_at) VALUES(?,?,?,?,?,'pending',NULL,?,?)")
-      .bind(crypto.randomUUID(),name,phone,salt,await hashedPin(pin,salt),new Date().toISOString(),new Date().toISOString()).run();
-   }catch(e){
-    if(/UNIQUE/i.test(String(e)))return reject("Este telefono ya esta registrado",409);
-    throw e;
-   }
-   const registered=await db.prepare("SELECT id,created_at FROM bnt_members WHERE phone=?").bind(phone).first();
-   await db.prepare("INSERT OR IGNORE INTO bnt_entitlements(member_id,trial_until,updated_at) VALUES(?,?,?)").bind(registered.id,new Date(Date.parse(registered.created_at)+259200000).toISOString(),new Date().toISOString()).run();
-   return json({ok:true,message:"Registro recibido. Entra con tu telefono y PIN para disfrutar 3 dias gratis."},201);
-  }
   if(route==="login"&&request.method==="POST"){
    const data=await readBody(request),phone=cleanPhone(data.phone),pin=String(data.pin||"");
    if(!phone||!/^\d{6,8}$/.test(pin))return reject("Credenciales invalidas",401);
@@ -192,27 +182,7 @@ export async function onRequest(context){
    return json({ok:true});
   }
   const auth=await session(db,request);
-  if(route==="access"&&request.method==="GET"){
-    if(!auth)return json({ok:true,role:"anonymous",allowed:false});
-    if(auth.actor==="admin")return json({ok:true,role:"admin",allowed:true});
-    const member=memberView(await memberRecord(db,auth.member_id));
-    return json({ok:true,role:"member",allowed:!!member?.active,member});
-  }
   if(!auth)return reject("Debes iniciar sesion",401);
-  if(request.method==="GET"&&(route==="games"||route.startsWith("game/"))){
-   const allowed=auth.actor==="admin"||memberView(await memberRecord(db,auth.member_id))?.active;
-   if(!allowed)return reject("La prueba o mensualidad ha vencido. Calendario y Posiciones continúan gratis.",403);
-   if(route==="games"){
-    const query=new URL(request.url).searchParams,from=query.get("from"),to=query.get("to"),datePattern=new RegExp("^\\d{4}-\\d{2}-\\d{2}$");
-    if(!datePattern.test(from||"")||!datePattern.test(to||""))return reject("Fecha invalida");
-    const difference=(Date.parse(to+"T12:00:00Z")-Date.parse(from+"T12:00:00Z"))/86400000;
-    if(!Number.isInteger(difference)||difference<0||difference>2)return reject("Rango no permitido");
-    return sportsJSON("/api/v1/schedule?sportId=17&leagueId=131&startDate="+from+"&endDate="+to+"&hydrate=linescore,probablePitcher");
-   }
-   const pk=route.slice(5);
-   if(!new RegExp("^\\d{5,12}$").test(pk))return reject("Juego invalido");
-   return sportsJSON("/api/v1.1/game/"+pk+"/feed/live");
-  }
   if(route==="me"&&request.method==="GET"){
    if(auth.actor==="admin")return json({ok:true,role:"admin"});
    const m=await memberRecord(db,auth.member_id);
@@ -231,32 +201,7 @@ export async function onRequest(context){
    const p=await db.prepare("SELECT COALESCE(SUM(amount_cents),0) AS revenue_cents FROM bnt_payments").first();
    return json({ok:true,day,unique_visitors:v.visitors||0,logged_members:v.logged_members||0,total_visits:v.total_visits||0,revenue_usd:Number(p.revenue_cents||0)/100});
   }
-  if(route==="admin/pay"&&request.method==="POST"){
-   const data=await readBody(request),id=safeText(data.member_id,64),plan=data.plan,reference=safeText(data.reference||"",100);
-   if(!new RegExp("^[a-zA-Z0-9-]{36}$").test(id)||!["monthly","season"].includes(plan))return reject("Cliente o plan invalido");
-   const m=await memberRecord(db,id);
-   if(!m)return reject("Cliente no encontrado",404);
-   const start=plan==="monthly"&&m.status==="active"&&m.paid_until&&m.paid_until>=today()?m.paid_until:today();
-   const until=plan==="monthly"?addMonths(start,1):SEASON_END,price=plan==="monthly"?300:800;
-   if(until<today())return reject("La temporada ha terminado; no aceptes este plan",409);
-   const stamp=new Date().toISOString(),paymentId=crypto.randomUUID();
-   await db.batch([
-    db.prepare("INSERT INTO bnt_payments(id,member_id,amount_cents,currency,months,previous_until,new_until,reference,created_at) VALUES(?,?,?,'USD',?,?,?,?,?)")
-      .bind(paymentId,id,price,plan==="monthly"?1:0,m.paid_until||null,until,reference||null,stamp),
-    db.prepare("INSERT INTO bnt_payment_types(payment_id,plan) VALUES(?,?)").bind(paymentId,plan),
-    db.prepare("UPDATE bnt_members SET status='active',paid_until=?,updated_at=? WHERE id=?").bind(until,stamp,id),
-    db.prepare("UPDATE bnt_entitlements SET plan=?,updated_at=? WHERE member_id=?").bind(plan,stamp,id)
-   ]);
-   return json({ok:true,member:memberView(await memberRecord(db,id))});
-  }
-  if(route==="admin/status"&&request.method==="POST"){
-   const data=await readBody(request),id=safeText(data.member_id,64),status=data.status;
-   if(!/^[a-zA-Z0-9-]{36}$/.test(id)||!["suspended","active"].includes(status))return reject("Solicitud incorrecta");
-   const m=await memberRecord(db,id);
-   if(!m)return reject("Cliente no encontrado",404);
-   await db.prepare("UPDATE bnt_members SET status=?,updated_at=? WHERE id=?").bind(status,new Date().toISOString(),id).run();
-   return json({ok:true,member:memberView(await memberRecord(db,id))});
-  }
+  if(["admin/pay","admin/status"].includes(route)&&request.method==="POST")return reject("El acceso es gratuito",410);
   if(route==="admin/payments"&&request.method==="GET"){
    const data=await db.prepare("SELECT p.id,p.member_id,m.name,p.amount_cents,p.currency,p.months,p.previous_until,p.new_until,p.reference,p.created_at,COALESCE(t.plan,\'previous\') AS plan FROM bnt_payments p LEFT JOIN bnt_members m ON m.id=p.member_id LEFT JOIN bnt_payment_types t ON t.payment_id=p.id ORDER BY p.created_at DESC LIMIT 200").all();
    return json({ok:true,payments:data.results||[]});
