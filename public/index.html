@@ -530,7 +530,16 @@ $('#install-btn').addEventListener('click',async()=>{
  if(beforeInstallEvent){const p=beforeInstallEvent;beforeInstallEvent=null;await p.prompt();return;}
  $('#install-help').hidden=!$('#install-help').hidden;
 });
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator){
+ let reloading=false;
+ const hadController=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading){reloading=true;location.reload()}});
+ const checkUpdate=()=>navigator.serviceWorker.getRegistration().then(reg=>reg&&reg.update()).catch(()=>{});
+ window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(()=>checkUpdate()).catch(()=>{}));
+ window.addEventListener('pageshow',checkUpdate);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+}
+document.getElementById('force-refresh')?.addEventListener('click',()=>{if('serviceWorker' in navigator)navigator.serviceWorker.getRegistration().then(reg=>reg&&reg.update()).catch(()=>{});});
 function openSection(){const tab=location.hash.slice(1);activateTab(['juegos','posiciones','calendario'].includes(tab)?tab:'hoy');}
 window.addEventListener('hashchange',openSection);
 openSection();
