@@ -4,4 +4,6 @@
 .jornada p,.lectura p{margin:.5em 0}.jornada a,.lectura a{color:#065b5a;font-weight:700;text-underline-offset:3px}
 .jornada small,.lectura small{color:#465b63}.lectura{max-width:680px}.pagina{background:#10283d;padding:8px;margin:0}
 .jornada nav,.lectura nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}
+.jornada .enlace-cronica{display:inline-block;background:#065b5a;color:#fff;padding:9px 14px;border-radius:8px;text-decoration:none;margin:.4em 0}
+.jornada .enlace-cronica:hover,.jornada .enlace-cronica:focus-visible{text-decoration:underline}
 .lectura article+article,.lectura section+section{border-top:1px solid #d8ded8;margin-top:20px}.lectura li{margin:.55em 0}
