@@ -145,8 +145,8 @@ def render(data, now):
         upcoming.sort(key=lambda item:item[0])
         first = upcoming[0][0].date()
         lines = [f'<li>{name(g["teams"]["away"])} en {name(g["teams"]["home"])} · {start:%H:%M}</li>' for start,g in upcoming if start.date()==first]
-        schedule = f'<h2>En calendario · {fecha(first.isoformat())}</h2><small>Hora de República Dominicana</small><ul>{"".join(lines)}</ul>'
-    block = f'<small>Última jornada con resultados · {fecha(latest)}</small><h2>{title}</h2><p>{lead}</p><a class="enlace-cronica" href="/jornadas/{latest}/">Leer la crónica de la jornada</a><ul>'+''.join(f'<li>{score}</li>' for score,_ in scores)+f'</ul>{schedule}<p><small>Consulta de MLB Stats API: {fecha(today)}, {now:%H:%M} (RD).</small></p>'
+        schedule = f'<div id="jornada-programada"><h2>En calendario · {fecha(first.isoformat())}</h2><small>Hora de República Dominicana</small><ul>{"".join(lines)}</ul></div>'
+    block = f'<small>Última crónica publicada · {fecha(latest)}</small><h2>{title}</h2><p>{lead}</p><a class="enlace-cronica" href="/jornadas/{latest}/">Leer la crónica de la jornada</a><ul>'+''.join(f'<li>{score}</li>' for score,_ in scores)+f'</ul>{schedule}<p><small>Consulta de MLB Stats API: {fecha(today)}, {now:%H:%M} (RD).</small></p>'
     index = PUBLIC/"index.html"
     index.write_text(re.sub(r'<!--jornada-->.*?<!--fin-jornada-->', lambda _: '<!--jornada-->'+block+'<!--fin-jornada-->',index.read_text(),flags=re.S))
     sitemap = PUBLIC/"sitemap.xml"

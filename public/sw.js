@@ -1,5 +1,5 @@
 // BNT Pelota: actualizar la portada desde la red y conservar respaldo sin conexión.
-const CACHE="bnt-pelota-shell-2026-12-20-v2";
+const CACHE="bnt-pelota-shell-2026-12-29-v3";
 self.addEventListener("install",event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
  const keys=await caches.keys();
